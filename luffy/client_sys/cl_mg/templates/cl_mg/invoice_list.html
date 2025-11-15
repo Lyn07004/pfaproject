@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Consultation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary fw-bold rounded-3 px-3">
+            <img src="{% static 'cl_mg/icons/samll-arrow.png' %}" alt="Back" width="20" height="20" class="me-2">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Page Title -->
+    <div class="text-center mb-4">
+        <img src="{% static 'cl_mg/icons/money.svg' %}" alt="Invoice Icon" width="50" height="50" class="mb-2">
+        <h2 class="fw-bold text-dark">Client Invoice Consultation</h2>
+    </div>
+
+    <!-- Search Form -->
+    <form method="get" class="mb-4">
+        <input type="text" name="q" class="form-control form-control-lg rounded-3" placeholder="Search by client or invoice number..." value="{{ query }}">
+    </form>
+
+    <!-- Invoice Table Card -->
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-body">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark text-white">
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Client</th>
+                        <th>Amount (€)</th>
+                        <th>Date Issued</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inv in invoices %}
+                    <tr>
+                        <td>{{ inv.invoice_number }}</td>
+                        <td>{{ inv.client.full_name }}</td>
+                        <td>{{ inv.amount }}</td>
+                        <td>{{ inv.date_issued }}</td>
+                        <td>
+                            {% if inv.status == "Paid" %}
+                                <span class="badge bg-success">Paid</span>
+                            {% elif inv.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-danger">Overdue</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">No invoices found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card img {
+        transition: transform 0.2s ease-in-out;
+    }
+    .card:hover img {
+        transform: scale(1.05);
+    }
+    .btn img {
+        vertical-align: middle;
+    }
+    .table th, .table td {
+        vertical-align: middle;
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Read Email</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+
+<a href="{% url 'email_list' %}" class="btn btn-secondary mb-4">← Back to Emails</a>
+
+<div class="card shadow-sm p-4">
+    <h3 class="fw-bold">{{ email.subject }}</h3>
+    <p class="text-muted">From: {{ email.client.full_name }}</p>
+    <p class="text-muted">Sent: {{ email.date_sent|date:"Y-m-d H:i" }}</p>
+    <hr>
+    <p class="fs-5">{{ email.message }}</p>
+</div>
+
+</body>
+</html>

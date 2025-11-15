@@ -1,0 +1,138 @@
+{% extends 'cl_mg/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Dashboard Title -->
+    <div class="text-center mb-4">
+        <img src="{% static 'cl_mg/icons/blackdash.svg' %}" alt="Dashboard Icon" width="50" height="50" class="mb-2">
+        <h2 class="fw-bold text-dark">Admin Dashboard</h2>
+    </div>
+
+    <!-- Notifications for Incomplete Clients -->
+    {% if incomplete_clients %}
+    <div class="alert alert-warning shadow rounded-4 border-0 d-flex flex-column gap-2 mb-4">
+        <h5 class="fw-bold mb-2">Pending Client Registrations</h5>
+        <ul class="mb-0">
+            {% for client in incomplete_clients %}
+            <li>
+                {{ client.full_name|default:"(No Name Yet)" }} wants to complete registration.
+                <a href="{% url 'edit_client' client.id %}" class="btn btn-sm btn-primary ms-2">Complete Now</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Stats Cards -->
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white shadow rounded-4 border-0">
+                <div class="card-body">
+                    <img src="{% static 'cl_mg/icons/users.svg' %}" alt="Clients" width="40" height="40" class="mb-2 icon-white">
+                    <h5>Total Clients</h5>
+                    <h3>{{ total_clients }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-warning text-white shadow rounded-4 border-0">
+                <div class="card-body">
+                    <img src="{% static 'cl_mg/icons/add-icon.svg' %}" alt="Add Client" width="40" height="40" class="mb-2 icon-white">
+                    <h5>Add Client</h5>
+                    <a href="{% url 'add_client' %}" class="btn btn-light mt-2 fw-bold rounded-3 px-4">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white shadow rounded-4 border-0">
+                <div class="card-body">
+                    <img src="{% static 'cl_mg/icons/list-icon.svg' %}" alt="View Clients" width="40" height="40" class="mb-2 icon-white">
+                    <h5>View Clients</h5>
+                    <a href="{% url 'client_list' %}" class="btn btn-light mt-2 fw-bold rounded-3 px-4">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emails -->
+        <div class="col-md-6 mb-3">
+            <div class="card bg-info text-white shadow rounded-4 border-0">
+                <div class="card-body">
+                    <img src="{% static 'cl_mg/icons/email-icon.svg' %}" alt="Emails" width="40" height="40" class="mb-2 icon-white">
+                    <h5>View Emails</h5>
+                    <a href="{% url 'email_list' %}" class="btn btn-light mt-2 fw-bold rounded-3 px-4">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoices -->
+        <div class="col-md-6 mb-3">
+            <div class="card bg-danger text-white shadow rounded-4 border-0">
+                <div class="card-body">
+                    <img src="{% static 'cl_mg/icons/invoice.svg' %}" alt="Invoices" width="40" height="40" class="mb-2 icon-white">
+                    <h5>View Invoices</h5>
+                    <a href="{% url 'invoice_list' %}" class="btn btn-light mt-2 fw-bold rounded-3 px-4">Go</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Clients -->
+    <div class="card shadow border-0 mt-4 rounded-4">
+        <div class="card-header bg-dark text-white d-flex align-items-center gap-2">
+            <img src="{% static 'cl_mg/icons/recent-icon.svg' %}" alt="Recent" width="22" height="22" class="icon-white">
+            <h5 class="mb-0">Recently Added Clients</h5>
+        </div>
+        <div class="card-body">
+            {% if latest_clients %}
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Governorate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in latest_clients %}
+                    <tr>
+                        <td>{{ client.full_name }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.gsm }}</td>
+                        <td>{{ client.governorate.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-muted text-center py-3">No clients added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .icon-white {
+        filter: brightness(0) invert(1);
+    }
+    .card img {
+        transition: transform 0.2s ease-in-out;
+    }
+    .card:hover img {
+        transform: scale(1.1);
+    }
+    .card h5 {
+        font-weight: 600;
+    }
+    .btn {
+        text-decoration: none;
+    }
+</style>
+{% endblock %}

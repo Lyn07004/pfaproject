@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Client Panel{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; font-family: 'Segoe UI', sans-serif; }
+    .sidebar {
+      background-color: #2c3e50;
+      height: 100vh;
+      color: white;
+      padding: 20px;
+      position: fixed;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h4 { text-align: center; margin-bottom: 30px; font-weight: 600; }
+    .sidebar a { color: white; display: flex; align-items: center; padding: 10px 15px; text-decoration: none; border-radius: 10px; margin-bottom: 10px; transition: 0.3s; font-weight: 500; font-size: 14px; }
+    .sidebar a img { width: 16px; height: 16px; margin-right: 8px; }
+    .sidebar a:hover { background-color: #34495e; }
+    .content { margin-left: 260px; padding: 30px; }
+    .card { border-radius: 12px; }
+    .table th, .table td { vertical-align: middle; }
+    .form-control, .btn { border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div>
+    <h4>Client Panel</h4>
+    <a href="{% url 'client_dashboard' %}">
+      <img src="{% static 'cl_mg/icons/dashboard-icon.svg' %}" alt="Dashboard"> Dashboard
+    </a>
+    <a href="{% url 'invoice_client' %}">
+      <img src="{% static 'cl_mg/icons/invoice.svg' %}" alt="Invoices"> My Invoices
+    </a>
+    <a href="{% url 'client_dashboard' %}#contact">
+      <img src="{% static 'cl_mg/icons/whitemsg.svg' %}" alt="Contact"> Contact Admin
+    </a>
+  </div>
+  <div>
+    <a href="{% url 'logout' %}" class="text-danger">
+      <img src="{% static 'cl_mg/icons/logoutwhite.png' %}" alt="Logout"> Logout
+    </a>
+  </div>
+</div>
+
+<!-- Toast Messages -->
+{% if messages %}
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+  {% for message in messages %}
+  <div class="toast align-items-center text-bg-success border-0 show mb-2" role="alert">
+      <div class="d-flex">
+          <div class="toast-body">{{ message }}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Page Content -->
+<div class="content">
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toastElList = [].slice.call(document.querySelectorAll('.toast'))
+    toastElList.forEach(toastEl => {
+      const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+      toast.show();
+    });
+  });
+</script>
+
+</body>
+</html>
